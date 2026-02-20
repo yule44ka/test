@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beads agentic issue tracker</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-1: #0b0f1a;
+      --bg-2: #101c2c;
+      --bg-3: #1a2a3d;
+      --accent: #ffb454;
+      --accent-2: #6ad1ff;
+      --text: #f5f7fb;
+      --muted: #c4cedb;
+      --card: rgba(255, 255, 255, 0.06);
+      --stroke: rgba(255, 255, 255, 0.16);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 800px at 10% 10%, #1f3850 0%, transparent 50%),
+                  radial-gradient(1000px 700px at 90% 20%, #2b2040 0%, transparent 55%),
+                  linear-gradient(140deg, var(--bg-1), var(--bg-2) 50%, var(--bg-3));
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    main {
+      height: 100vh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+    }
+
+    section {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      padding: 72px 8vw 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+    }
+
+    section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px 240px at 80% 20%, rgba(255,180,84,0.16), transparent 60%);
+      pointer-events: none;
+    }
+
+    .full {
+      grid-template-columns: 1fr;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      margin: 0 0 16px;
+      line-height: 1.1;
+    }
+
+    h1 { font-size: clamp(40px, 5vw, 72px); }
+    h2 { font-size: clamp(32px, 3.6vw, 52px); }
+    h3 { font-size: clamp(22px, 2.4vw, 32px); }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-item {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(0,0,0,0.2);
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .accent-2 {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .columns {
+      display: grid;
+      gap: 20px;
+    }
+
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tiny {
+      font-size: 14px;
+      color: #aab6c6;
+    }
+
+    .diagram {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(5,9,15,0.55);
+      padding: 20px;
+    }
+
+    .nav {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+
+    .dot.active { background: var(--accent); }
+
+    @keyframes rise {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .animate {
+      animation: rise 0.8s ease both;
+    }
+
+    @media (max-width: 960px) {
+      section {
+        grid-template-columns: 1fr;
+        padding: 56px 8vw 56px;
+      }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav" id="nav"></div>
+  <main id="deck">
+    <section class="full">
+      <div>
+        <h1 class="animate">Beads agentic issue tracker</h1>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Problems with Markdown plans</h2>
+        <p>Why classic Markdown tracking breaks down in long-running agent projects.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">Dementia/amnesia: agents forget context and plans.</div>
+        <div class="list-item">No dependencies between tasks.</div>
+        <div class="list-item">Markdown is unstructured.</div>
+        <div class="list-item">Markdown file explosion.</div>
+        <div class="list-item">Incorrect tracking of completed tasks.</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Agent behavior problems</h2>
+        <p>What Beads fixes in agent execution.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">Denial near context limits → smaller tasks and clean handoffs.</div>
+        <div class="list-item">Ignoring errors → agents create issues when they detect them.</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Advantages and hypotheses</h2>
+        <p>Why Beads is useful as multi-agent infrastructure.</p>
+      </div>
+      <div class="columns two">
+        <div class="card list">
+          <div class="list-item"><span class="accent">Distributed:</span> multiple machines/agents share one DB via Git.</div>
+          <div class="list-item">Beads resolves merge conflicts automatically.</div>
+          <div class="list-item">Agents can run in parallel on the same project.</div>
+        </div>
+        <div class="card list">
+          <div class="list-item"><span class="accent-2">Hypothesis:</span> smaller tasks make sessions quadratically cheaper.</div>
+          <div class="list-item">Smaller tasks yield better, more balanced decisions.</div>
+          <div class="list-item">Agents stay near the start of the context window.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Architecture (3 layers)</h2>
+        <p>Git ↔ JSONL ↔ SQLite. Git stores history, JSONL is the operational truth, SQLite is the fast cache. A central DB writes issues into Git as JSONL and merges intelligently.</p>
+      </div>
+      <div class="card">
+        <svg class="diagram" viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6ad1ff"/>
+              <stop offset="100%" stop-color="#ffb454"/>
+            </linearGradient>
+          </defs>
+          <rect x="30" y="40" width="180" height="90" rx="14" fill="#102033" stroke="#6ad1ff"/>
+          <rect x="250" y="140" width="180" height="90" rx="14" fill="#102033" stroke="#ffb454"/>
+          <rect x="470" y="240" width="180" height="90" rx="14" fill="#102033" stroke="#c27bff"/>
+          <text x="120" y="85" fill="#fff" font-size="16" text-anchor="middle">Git</text>
+          <text x="120" y="105" fill="#9fb2c8" font-size="12" text-anchor="middle">History</text>
+          <text x="340" y="185" fill="#fff" font-size="16" text-anchor="middle">JSONL</text>
+          <text x="340" y="205" fill="#9fb2c8" font-size="12" text-anchor="middle">Operational truth</text>
+          <text x="560" y="285" fill="#fff" font-size="16" text-anchor="middle">SQLite</text>
+          <text x="560" y="305" fill="#9fb2c8" font-size="12" text-anchor="middle">Fast queries</text>
+          <path d="M210 85 L250 150" stroke="url(#g1)" stroke-width="3" marker-end="url(#arrow)"/>
+          <path d="M430 185 L470 250" stroke="url(#g1)" stroke-width="3" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L6,3 z" fill="url(#g1)" />
+            </marker>
+          </defs>
+        </svg>
+        <p class="tiny">Two-way sync: changes append to JSONL; after git pull, JSONL rehydrates SQLite.</p>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Main components</h2>
+        <p>What enables reliability, speed, and collaboration.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">SQLite database: `.beads/beads.db`</div>
+        <div class="list-item">JSONL log: `.beads/issues.jsonl` (the only file committed to Git)</div>
+        <div class="list-item">Daemon and hooks for auto-sync</div>
+        <div class="list-item">CLI `bd` as the primary agent interface</div>
+        <div class="list-item">Unix socket `bd.sock` for CLI ↔ DB IPC</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Files in `.beads/`</h2>
+        <p>Minimal set and purpose.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">`beads.db` + `beads.db-wal` / `beads.db-shm`</div>
+        <div class="list-item">`issues.jsonl` — Git-tracked change log</div>
+        <div class="list-item">`config.yaml` — API keys and configuration (usually gitignored)</div>
+        <div class="list-item">`daemon.log`, `daemon.pid`, `daemon.lock`</div>
+        <div class="list-item">`bd.sock` — IPC socket</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Task tree and dependencies</h2>
+        <p>Beads builds a hierarchy around epics and subtasks. Agents see ready work via `bd ready`.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">Hierarchical structure: epics → tasks → subtasks.</div>
+        <div class="list-item">Dependencies model blockers and relationships.</div>
+        <div class="list-item">Agents query an epic, then create related subtasks.</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Agent lifecycle</h2>
+        <p>Start → find work → execute → close → resume.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">`bd ready` → pick a task</div>
+        <div class="list-item">`bd update <id> --status in_progress`</div>
+        <div class="list-item">Do the work</div>
+        <div class="list-item">`bd close <id> --reason "Done"`</div>
+      </div>
+    </section>
+
+    <section>
+      <div>
+        <h2>Extras</h2>
+        <p>Additional points worth mentioning.</p>
+      </div>
+      <div class="card list">
+        <div class="list-item">Web UI for status overview.</div>
+        <div class="list-item">Jira import/export.</div>
+        <div class="list-item">`bd compact`: “memory decay” via summaries of old issues.</div>
+      </div>
+    </section>
+
+    <section class="full">
+      <div>
+        <h2>Sources</h2>
+        <p>Core materials used for preparation.</p>
+        <div class="card list">
+          <div class="list-item">Steve Yegge: “Introducing Beads: A coding agent memory system” (Medium)</div>
+          <div class="list-item">Better Stack: “Beads: A Git-Friendly Issue Tracker for AI Coding Agents”</div>
+          <div class="list-item">GitHub: steveyegge/beads</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(deck.querySelectorAll('section'));
+    const nav = document.getElementById('nav');
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.addEventListener('click', () => {
+        slides[i].scrollIntoView({ behavior: 'smooth' });
+      });
+      nav.appendChild(dot);
+    });
+
+    const updateDots = () => {
+      const index = Math.round(deck.scrollTop / window.innerHeight);
+      nav.querySelectorAll('.dot').forEach((d, i) => {
+        d.classList.toggle('active', i === index);
+      });
+    };
+
+    deck.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateDots);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const index = Math.round(deck.scrollTop / window.innerHeight);
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        slides[Math.min(index + 1, slides.length - 1)].scrollIntoView({ behavior: 'smooth' });
+      }
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        slides[Math.max(index - 1, 0)].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    updateDots();
+  </script>
+</body>
+</html>
